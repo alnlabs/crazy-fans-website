@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRAZY FANS — Film Hoods, Star Lineups &amp; Fan Favourites</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Bebas Neue', 'sans-serif']
+                    },
+                    colors: {
+                        obsidian: '#09090D',
+                        surface: '#13131A',
+                        surfaceElevated: '#1A1A24',
+                        borderSubtle: '#262634',
+                        goldAccent: '#FBBF24',
+                        crimsonPulse: '#F43F5E',
+                        violetAccent: '#A855F7'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #09090D;
+            color: #F9FAFB;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.04em;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262634;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FBBF24;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-gray-100 min-h-screen antialiased selection:bg-goldAccent selection:text-obsidian">
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-[90] hidden max-w-sm rounded-2xl border border-goldAccent/40 bg-surfaceElevated/95 px-4 py-3 text-sm font-medium text-white shadow-2xl backdrop-blur-md">
+        <div class="flex items-center gap-3">
+            <i class="fa-solid fa-bolt text-goldAccent"></i>
+            <span id="toastMessage">Updated!</span>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-borderSubtle bg-obsidian/90 backdrop-blur-md">
+        <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-goldAccent to-crimsonPulse text-obsidian font-display text-2xl font-bold shadow-lg">
+                        CF
+                    </div>
+                    <div>
+                        <div class="font-display text-2xl leading-none tracking-wider text-white">CRAZY FANS</div>
+                        <div id="activeHoodBadge" class="text-[11px] font-semibold uppercase tracking-wider text-goldAccent">Tollywood Hood</div>
+                    </div>
+                </button>
+                <span id="memberStatusPill" class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-surfaceElevated px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-300">
+                    <i class="fa-solid fa-circle text-[7px] text-amber-400"></i> Guest Fan
+                </span>
+            </div>
+
+            <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wider text-gray-300 hover:bg-surfaceElevated hover:text-white transition">Hub</button>
+                <button type="button" data-nav="polls" onclick="navigateTo('polls')" class="nav-btn rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wider text-gray-300 hover:bg-surfaceElevated hover:text-white transition">Polls</button>
+                <button type="button" data-nav="movies" onclick="navigateTo('movies')" class="nav-btn rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wider text-gray-300 hover:bg-surfaceElevated hover:text-white transition">Releases</button>
+                <button type="button" data-nav="cast" onclick="navigateTo('cast')" class="nav-btn rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wider text-gray-300 hover:bg-surfaceElevated hover:text-white transition">Stars</button>
+                <button type="button" data-nav="news" onclick="navigateTo('news')" class="nav-btn rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wider text-gray-300 hover:bg-surfaceElevated hover:text-white transition">Buzz</button>
+                <button type="button" data-nav="profile" onclick="navigateTo('profile')" class="nav-btn rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wider text-gray-300 hover:bg-surfaceElevated hover:text-white transition">Profile</button>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button id="openOnboardBtn" type="button" onclick="openOnboardingModal(0)" class="rounded-xl border border-goldAccent/50 bg-goldAccent/10 px-3 py-2 text-xs font-bold uppercase tracking-wider text-goldAccent hover:bg-goldAccent hover:text-obsidian transition">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Onboard
+                </button>
+                <button type="button" onclick="openSignupModal()" class="rounded-xl bg-surfaceElevated border border-borderSubtle px-3 py-2 text-xs font-bold uppercase tracking-wider text-white hover:border-goldAccent/50 transition">
+                    Account
+                </button>
+            </div>
+        </div>
+        <!-- 4-Step Journey Progress Bar -->
+        <div class="border-t border-borderSubtle/70 bg-obsidian/70">
+            <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-[11px] sm:px-6">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-3">
+                    <button type="button" onclick="openSignupModal()" class="flex items-center gap-1.5 font-semibold text-gray-300 hover:text-goldAccent transition">
+                        <span id="stepDot1" class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-surfaceElevated text-[10px] font-bold text-gray-400">1</span>
+                        <span>Account</span>
+                    </button>
+                    <span class="text-gray-600">→</span>
+                    <button type="button" onclick="openModal('personalDetailsModal')" class="flex items-center gap-1.5 font-semibold text-gray-300 hover:text-goldAccent transition">
+                        <span id="stepDot2" class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-surfaceElevated text-[10px] font-bold text-gray-400">2</span>
+                        <span>Personal Details</span>
+                    </button>
+                    <span class="text-gray-600">→</span>
+                    <button type="button" onclick="openOnboardingModal(0)" class="flex items-center gap-1.5 font-semibold text-gray-300 hover:text-goldAccent transition">
+                        <span id="stepDot3" class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-surfaceElevated text-[10px] font-bold text-gray-400">3</span>
+                        <span>Hood &amp; Handle</span>
+                    </button>
+                    <span class="text-gray-600">→</span>
+                    <button type="button" onclick="openOnboardingModal(1)" class="flex items-center gap-1.5 font-semibold text-gray-300 hover:text-goldAccent transition">
+                        <span id="stepDot4" class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-surfaceElevated text-[10px] font-bold text-gray-400">4</span>
+                        <span>Star Lineup</span>
+                    </button>
+                </div>
+                <div id="clashStatusHint" class="text-[11px] text-gray-400">
+                    Opening Clash Pick: <strong class="text-goldAccent">KALKI: HORIZON PROTOCOL</strong>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="appRoot" class="mx-auto max-w-[1440px] px-4 py-6 sm:px-6"></main>
+
+    <!-- Step 1: Create Account Modal -->
+    <div id="signupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-2xl border border-borderSubtle bg-surface p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-goldAccent">Step 1 of 4</span>
+                    <h2 class="font-display text-3xl text-white">CREATE FAN ACCOUNT</h2>
+                </div>
+                <button type="button" onclick="closeModal('signupModal')" class="rounded-lg p-2 text-gray-400 hover:bg-surfaceElevated hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="handleSignupSubmit(event)" class="mt-4 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400">Email Address</label>
+                    <input id="signupEmail" type="email" required placeholder="fan@crazyfans.in" class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-goldAccent focus:outline-none" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400">Password</label>
+                    <input id="signupPassword" type="password" required minlength="4" placeholder="Create password" class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-goldAccent focus:outline-none" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400">Confirm Password</label>
+                    <input id="signupConfirmPassword" type="password" required minlength="4" placeholder="Confirm password" class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-goldAccent focus:outline-none" />
+                </div>
+                <button type="submit" class="w-full rounded-xl bg-goldAccent py-3 text-xs font-extrabold uppercase tracking-wider text-obsidian hover:bg-amber-300 transition">
+                    Continue to Personal Details <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Step 2: Personal Details Modal -->
+    <div id="personalDetailsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+        <div class="w-full max-w-lg rounded-2xl border border-borderSubtle bg-surface p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-goldAccent">Step 2 of 4</span>
+                    <h2 class="font-display text-3xl text-white">PERSONAL DETAILS</h2>
+                </div>
+                <button type="button" onclick="closeModal('personalDetailsModal')" class="rounded-lg p-2 text-gray-400 hover:bg-surfaceElevated hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="handlePersonalDetailsSubmit(event)" class="mt-4 space-y-4">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-400">Full Name</label>
+                        <input id="personalFullName" type="text" required placeholder="Arjun Reddy" class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-goldAccent focus:outline-none" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-400">City / Theatre Hub</label>
+                        <input id="personalCity" type="text" required placeholder="Hyderabad" class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-goldAccent focus:outline-none" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400">Age Group</label>
+                    <select id="personalAgeGroup" class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-goldAccent focus:outline-none">
+                        <option value="18-24">18–24</option>
+                        <option value="25-34">25–34</option>
+                        <option value="35-44">35–44</option>
+                        <option value="45+">45+</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-400">Fan Bio / FDFS Tagline</label>
+                    <input id="personalBio" type="text" placeholder="First Day First Show in IMAX — whistles & confetti only." class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-goldAccent focus:outline-none" />
+                </div>
+                <div class="flex items-center justify-between pt-2">
+                    <button type="button" onclick="switchModal('personalDetailsModal', 'signupModal')" class="text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Back
+                    </button>
+                    <button type="submit" class="rounded-xl bg-goldAccent px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-obsidian hover:bg-amber-300 transition">
+                        Choose Hood &amp; Stars <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Step 3 & 4: Onboarding Wizard Modal -->
+    <div id="onboardingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm overflow-y-auto">
+        <div class="my-auto w-full max-w-3xl rounded-2xl border border-borderSubtle bg-surface p-6 shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-4">
+                <div>
+                    <span id="onboardStepLabel" class="text-[11px] font-bold uppercase tracking-widest text-goldAccent">Step 3 • Film Hood &amp; Crazy Handle</span>
+                    <h2 class="font-display text-3xl text-white">SUPERFAN ONBOARDING</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="switchModal('onboardingModal', 'signupModal')" class="rounded-lg border border-borderSubtle bg-obsidian px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-300 hover:text-goldAccent">
+                        Start from Sign Up
+                    </button>
+                    <button type="button" onclick="closeModal('onboardingModal')" class="rounded-lg p-2 text-gray-400 hover:bg-surfaceElevated hover:text-white">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="onboardingBody" class="mt-5"></div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'crazyFansState_v2026_12';
+
+        const HOODS = [
+            { id: 'Tollywood', label: 'Tollywood Hood', region: 'Hyderabad & Telugu Cinema', accent: 'text-amber-400' },
+            { id: 'Kollywood', label: 'Kollywood Hood', region: 'Chennai & Tamil Cinema', accent: 'text-rose-400' },
+            { id: 'Bollywood', label: 'Bollywood Hood', region: 'Mumbai & Hindi Cinema', accent: 'text-purple-400' },
+            { id: 'Sandalwood', label: 'Sandalwood Hood', region: 'Bengaluru & Kannada Cinema', accent: 'text-emerald-400' },
+            { id: 'Mollywood', label: 'Mollywood Hood', region: 'Kochi & Malayalam Cinema', accent: 'text-sky-400' }
+        ];
+
+        const MALE_STARS = [
+            { id: 'prabhas', name: 'Prabhas', hood: 'Tollywood', role: 'Rebel Mass Star', rating: 96, hype: '+8.4%' },
+            { id: 'allu-arjun', name: 'Allu Arjun', hood: 'Tollywood', role: 'Icon Star', rating: 95, hype: '+7.9%' },
+            { id: 'ram-charan', name: 'Ram Charan', hood: 'Tollywood', role: 'Mega Power Star', rating: 94, hype: '+6.8%' },
+            { id: 'ntr', name: 'Jr NTR', hood: 'Tollywood', role: 'Man of Masses', rating: 95, hype: '+7.2%' },
+            { id: 'vijay', name: 'Vijay', hood: 'Kollywood', role: 'Thalapathy', rating: 96, hype: '+9.1%' },
+            { id: 'ajith', name: 'Ajith Kumar', hood: 'Kollywood', role: 'Thala Mass Star', rating: 93, hype: '+5.7%' },
+            { id: 'dhanush', name: 'Dhanush', hood: 'Kollywood', role: 'National Award Lead', rating: 91, hype: '+4.9%' },
+            { id: 'srk', name: 'Shah Rukh Khan', hood: 'Bollywood', role: 'King of Romance & Action', rating: 97, hype: '+8.0%' },
+            { id: 'ranbir', name: 'Ranbir Kapoor', hood: 'Bollywood', role: 'Versatile Superstar', rating: 92, hype: '+6.2%' },
+            { id: 'yash', name: 'Yash', hood: 'Sandalwood', role: 'Rocking Star', rating: 95, hype: '+8.7%' },
+            { id: 'fahadh', name: 'Fahadh Faasil', hood: 'Mollywood', role: 'Powerhouse Performer', rating: 92, hype: '+7.5%' }
+        ];
+
+        const FEMALE_STARS = [
+            { id: 'rashmika', name: 'Rashmika Mandanna', hood: 'Tollywood', role: 'Pan-India Lead', rating: 93 },
+            { id: 'samantha', name: 'Samantha Ruth Prabhu', hood: 'Tollywood', role: 'Action & Drama Star', rating: 91 },
+            { id: 'sai-pallavi', name: 'Sai Pallavi', hood: 'Tollywood', role: 'Natural & Dance Icon', rating: 94 },
+            { id: 'pooja-hegde', name: 'Pooja Hegde', hood: 'Tollywood', role: 'Commercial Lead', rating: 88 },
+            { id: 'nayanthara', name: 'Nayanthara', hood: 'Kollywood', role: 'Lady Superstar', rating: 93 },
+            { id: 'trisha', name: 'Trisha Krishnan', hood: 'Kollywood', role: 'Versatile Lead', rating: 90 },
+            { id: 'alia-bhatt', name: 'Alia Bhatt', hood: 'Bollywood', role: 'Powerhouse Lead', rating: 94 },
+            { id: 'deepika', name: 'Deepika Padukone', hood: 'Bollywood', role: 'Global Action Lead', rating: 93 },
+            { id: 'rukmini', name: 'Rukmini Vasanth', hood: 'Sandalwood', role: 'Breakout Lead', rating: 89 },
+            { id: 'nazriya', name: 'Nazriya Nazim', hood: 'Mollywood', role: 'Fan Favourite Lead', rating: 89 }
+        ];
+
+        const FAVOURITE_OPTIONS_POOL = {
+            directors: ['S. S. Rajamouli', 'Sukumar', 'Prashanth Neel', 'Lokesh Kanagaraj', 'Nelson Dilipkumar', 'Atlee', 'Rajkumar Hirani', 'Vetrimaaran', 'Rishab Shetty', 'Lijo Jose Pellissery'],
+            composers: ['M. M. Keeravani', 'Anirudh Ravichander', 'Devi Sri Prasad', 'A. R. Rahman', 'Ravi Basrur', 'Santhosh Narayanan', 'Pritam', 'Jakes Bejoy', 'Thaman S'],
+            movies: ['Baahubali 2: The Conclusion', 'RRR', 'KGF: Chapter 2', 'Leo', 'Jawan', 'Pushpa: The Rise', 'Aavesham', 'Vada Chennai', 'Kantara', '3 Idiots'],
+            theatres: ['IMAX Laser', '4DX Motion', 'PCX / EpiQ Giant Screen', 'Dolby Atmos Single Screen', 'FDFS Whistle Zone'],
+            villains: ['Bhalla / Bhallaladeva', 'Adheera', 'Garuda', 'Antony Das', 'Raghavan', 'Kaal', 'Bhairava Commander'],
+            cinematographers: ['K. K. Senthil Kumar', 'Ravi Varman', 'Bhuvan Gowda', 'Manoj Paramahamsa', 'Red Bull VFX', 'DNEG India'],
+            comedians: ['Brahmanandam', 'Vennela Kishore', 'Sunil', 'Yogi Babu', 'Soori', 'Johnny Lever', 'Basil Joseph'],
+            characterArtists: ['Prakash Raj', 'Rao Ramesh', 'Jagapathi Babu', 'Murali Sharma', 'Nassar', 'Pankaj Tripathi', 'Joju George']
+        };
+
+        const MOVIES = [
+            { id: 'm1', title: 'KALKI: HORIZON PROTOCOL', hood: 'Tollywood', window: 'Summer Blockbuster', format: 'IMAX 3D', hype: 97 },
+            { id: 'm2', title: 'THALAIVAR: IRON CROWN', hood: 'Kollywood', window: 'Diwali Clash', format: 'PCX / EpiQ', hype: 95 },
+            { id: 'm3', title: 'MIRAGE: ZERO HOUR', hood: 'Bollywood', window: 'Republic Week', format: 'Dolby Atmos', hype: 91 },
+            { id: 'm4', title: 'KANTHA: COASTAL FURY', hood: 'Sandalwood', window: 'Monsoon Wave', format: 'IMAX Laser', hype: 94 },
+            { id: 'm5', title: 'KADAL: MIDNIGHT TIDE', hood: 'Mollywood', window: 'Onam Special', format: '4DX', hype: 89 }
+        ];
+
+        const NEWS_ITEMS = [
+            { id: 'n1', tag: 'FDFS Tracker', hood: 'Tollywood', title: 'Advance booking surges across Hyderabad & Vizag single screens', summary: 'Fan clubs are organizing midnight fan shows and charity drives ahead of opening weekend.' },
+            { id: 'n2', tag: 'Soundtrack Buzz', hood: 'Kollywood', title: 'Mass percussion theme trends #1 across streaming charts', summary: 'Fans are remixing the interval drop and sharing theatre speaker test clips.' },
+            { id: 'n3', tag: 'Box Office Watch', hood: 'Bollywood', title: 'Pan-India theatrical screen count crosses 4,800 screens', summary: 'Exhibitors report strong weekday hold projections for action spectacles.' },
+            { id: 'n4', tag: 'Cast & Crew', hood: 'Sandalwood', title: 'VFX & stunt unit wraps high-altitude sequence', summary: 'Behind-the-scenes practical wire work draws praise from action enthusiasts.' }
+        ];
+
+        const INITIAL_POLLS = [
+            {
+                id: 'p1',
+                question: 'Which opening-day moment creates the loudest theatre roar?',
+                hood: 'All Hoods',
+                options: [
+                    { id: 'a', label: 'Hero Slow-Mo Entry + BGM Drop', votes: 142 },
+                    { id: 'b', label: 'Interval Twist & Mass Dialogue', votes: 118 },
+                    { id: 'c', label: 'Climax Cameo Appearance', votes: 96 }
+                ]
+            },
+            {
+                id: 'p2',
+                question: 'Best big-screen format for an action spectacle?',
+                hood: 'All Hoods',
+                options: [
+                    { id: 'a', label: 'IMAX Laser', votes: 164 },
+                    { id: 'b', label: 'Giant Screen + Dolby Atmos', votes: 129 },
+                    { id: 'c', label: '4DX Motion Seats', votes: 74 }
+                ]
+            }
+        ];
+
+        function createDefaultState() {
+            return {
+                activePage: 'home',
+                onboarded: false,
+                onboardingStep: 0,
+                tempHood: 'Tollywood',
+                tempAltHood: 'Kollywood',
+                filters: {
+                    hood: 'All',
+                    search: ''
+                },
+                account: {
+                    email: '',
+                    createdAt: ''
+                },
+                personal: {
+                    fullName: 'Crazy Fan',
+                    city: 'Hyderabad',
+                    ageGroup: '18-24',
+                    bio: 'First Day First Show energy all year round.'
+                },
+                primaryHood: 'Tollywood',
+                alternateHood: 'Kollywood',
+                handle: '@RebelWhistle_HYD',
+                starLineup: {
+                    firstMale: 'Prabhas',
+                    secondMale: 'Jr NTR',
+                    firstFemale: 'Sai Pallavi',
+                    secondFemale: 'Rashmika Mandanna'
+                },
+                favourites: {
+                    maleStars: { first: 'Prabhas', second: 'Jr NTR', extras: ['Vijay', 'Yash'] },
+                    femaleStars: { first: 'Sai Pallavi', second: 'Rashmika Mandanna', extras: ['Alia Bhatt'] },
+                    directors: { first: 'S. S. Rajamouli', second: 'Lokesh Kanagaraj', extras: ['Sukumar'] },
+                    composers: { first: 'Anirudh Ravichander', second: 'M. M. Keeravani', extras: ['Devi Sri Prasad'] },
+                    movies: { first: 'Baahubali 2: The Conclusion', second: 'RRR', extras: ['KGF: Chapter 2'] },
+                    theatres: { first: 'IMAX Laser', second: 'Giant Screen + Dolby Atmos', extras: ['4DX Motion Seats'] },
+                    villains: { first: 'Bhalla / Bhallaladeva', second: 'Adheera', extras: [] },
+                    cinematographers: { first: 'K. K. Senthil Kumar', second: 'Ravi Varman', extras: [] },
+                    comedians: { first: 'Brahmanandam', second: 'Vennela Kishore', extras: [] },
+                    characterArtists: { first: 'Prakash Raj', second: 'Rao Ramesh', extras: [] }
+                },
+                clashPick: 'KALKI: HORIZON PROTOCOL',
+                watchlist: ['m1', 'm2'],
+                polls: INITIAL_POLLS,
+                userVotes: {}
+            };
+        }
+
+        function ensureExtendedFavourites(st) {
+            if (!st.favourites || typeof st.favourites !== 'object') {
+                st.favourites = createDefaultState().favourites;
+            }
+            const defaults = createDefaultState().favourites;
+            Object.keys(defaults).forEach((key) => {
+                if (!st.favourites[key] || typeof st.favourites[key] !== 'object') {
+                    st.favourites[key] = { ...defaults[key], extras: [...defaults[key].extras] };
+                } else {
+                    st.favourites[key].first = st.favourites[key].first || defaults[key].first;
+                    st.favourites[key].second = st.favourites[key].second || defaults[key].second;
+                    st.favourites[key].extras = Array.isArray(st.favourites[key].extras) ? st.favourites[key].extras : [];
+                }
+            });
+            return st;
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return createDefaultState();
+                const parsed = JSON.parse(raw);
+                const merged = {
+                    ...createDefaultState(),
+                    ...parsed,
+                    filters: { ...createDefaultState().filters, ...(parsed.filters || {}) },
+                    account: { ...createDefaultState().account, ...(parsed.account || {}) },
+                    personal: { ...createDefaultState().personal, ...(parsed.personal || {}) },
+                    starLineup: { ...createDefaultState().starLineup, ...(parsed.starLineup || {}) }
+                };
+                return ensureExtendedFavourites(merged);
+            } catch (err) {
+                return createDefaultState();
+            }
+        }
+
+        let appState = loadState();
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (err) {
+                console.warn('Could not save state:', err);
+            }
+        }
+
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            const text = document.getElementById('toastMessage');
+            if (!banner || !text) return;
+            text.textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 2600);
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function switchModal(fromId, toId) {
+            closeModal(fromId);
+            if (toId === 'onboardingModal') {
+                openOnboardingModal(0);
+            } else {
+                openModal(toId);
+            }
+        }
+
+        function openSignupModal() {
+            openModal('signupModal');
+        }
+
+        function handleSignupSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('signupEmail').value.trim();
+            const pass = document.getElementById('signupPassword').value;
+            const confirm = document.getElementById('signupConfirmPassword').value;
+            if (pass !== confirm) {
+                showToast('Passwords do not match.');
+                return;
+            }
+            appState.account.email = email;
+            appState.account.createdAt = new Date().toISOString().slice(0, 10);
+            saveState();
+            closeModal('signupModal');
+            openModal('personalDetailsModal');
+            showToast('Account created! Now add personal details.');
+        }
+
+        function handlePersonalDetailsSubmit(e) {
+            e.preventDefault();
+            appState.personal.fullName = document.getElementById('personalFullName').value.trim() || 'Crazy Fan';
+            appState.personal.city = document.getElementById('personalCity').value.trim() || 'Hyderabad';
+            appState.personal.ageGroup = document.getElementById('personalAgeGroup').value;
+            appState.personal.bio = document.getElementById('personalBio').value.trim() || 'First Day First Show energy all year round.';
+            saveState();
+            closeModal('personalDetailsModal');
+            openOnboardingModal(0);
+            showToast('Personal details saved! Pick your hood & stars.');
+        }
+
+        function openOnboardingModal(stepIndex = 0) {
+            appState.onboardingStep = stepIndex;
+            appState.tempHood = appState.primaryHood || 'Tollywood';
+            appState.tempAltHood = appState.alternateHood || 'Kollywood';
+            renderOnboardingStep();
+            openModal('onboardingModal');
+        }
+
+        function setOnboardingPrimaryHood(hoodId) {
+            appState.tempHood = hoodId;
+            if (appState.tempAltHood === hoodId) {
+                const alt = HOODS.find((h) => h.id !== hoodId);
+                if (alt) appState.tempAltHood = alt.id;
+            }
+            const cleanCity = (appState.personal.city || 'HYD').replace(/[^a-zA-Z]/g, '').slice(0, 3).toUpperCase() || 'FAN';
+            const handleInput = document.getElementById('onboardHandleInput');
+            if (handleInput && !handleInput.dataset.touched) {
+                handleInput.value = `@${hoodId.slice(0, 4)}Crazy_${cleanCity}`;
+            }
+            renderOnboardingStep();
+        }
+
+        function renderOnboardingStep() {
+            const body = document.getElementById('onboardingBody');
+            const label = document.getElementById('onboardStepLabel');
+            if (!body || !label) return;
+
+            if (appState.onboardingStep === 0) {
+                label.textContent = 'Step 3 • Dual Film Hood & Crazy Handle';
+                body.innerHTML = `
+                    <div class="space-y-5">
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-gray-400">1st Favourite Film Hood</div>
+                            <div class="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                                ${HOODS.map((h) => {
+                                    const active = appState.tempHood === h.id;
+                                    return `
+                                        <button type="button" onclick="setOnboardingPrimaryHood('${h.id}')" class="rounded-xl border p-3 text-left transition ${active ? 'border-goldAccent bg-goldAccent/15 text-white' : 'border-borderSubtle bg-obsidian text-gray-300 hover:border-gray-600'}">
+                                            <div class="font-bold text-sm ${h.accent}">${h.label}</div>
+                                            <div class="text-[11px] text-gray-400">${h.region}</div>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-400">2nd / Alternate Hood</label>
+                                <select id="onboardAltHood" class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-goldAccent focus:outline-none">
+                                    ${HOODS.map((h) => `<option value="${h.id}" ${appState.tempAltHood === h.id ? 'selected' : ''}>${h.label}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-400">Crazy Superfan Handle</label>
+                                <input id="onboardHandleInput" type="text" oninput="this.dataset.touched='1'" value="${appState.handle}" class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-goldAccent focus:outline-none" />
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-2">
+                            <button type="button" onclick="saveOnboardingStep0()" class="rounded-xl bg-goldAccent px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-obsidian hover:bg-amber-300 transition">
+                                Next: Star Selection <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                label.textContent = 'Step 4 • Star Lineup (1st & 2nd Male + Female Stars)';
+                const sl = appState.starLineup;
+                body.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-goldAccent">1st Favourite Star</label>
+                                <select id="onboardFirstMale" class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-goldAccent focus:outline-none">
+                                    ${MALE_STARS.map((s) => `<option value="${s.name}" ${sl.firstMale === s.name ? 'selected' : ''}>${s.name} (${s.hood})</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-300">2nd Favourite Star</label>
+                                <select id="onboardSecondMale" class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-goldAccent focus:outline-none">
+                                    ${MALE_STARS.map((s) => `<option value="${s.name}" ${sl.secondMale === s.name ? 'selected' : ''}>${s.name} (${s.hood})</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-crimsonPulse">1st Favourite Female Star</label>
+                                <select id="onboardFirstFemale" class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-goldAccent focus:outline-none">
+                                    ${FEMALE_STARS.map((s) => `<option value="${s.name}" ${sl.firstFemale === s.name ? 'selected' : ''}>${s.name} (${s.hood})</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-violetAccent">2nd Favourite Female Star</label>
+                                <select id="onboardSecondFemale" class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-goldAccent focus:outline-none">
+                                    ${FEMALE_STARS.map((s) => `<option value="${s.name}" ${sl.secondFemale === s.name ? 'selected' : ''}>${s.name} (${s.hood})</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-3">
+                            <button type="button" onclick="openOnboardingModal(0)" class="text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> Back to Hood
+                            </button>
+                            <button type="button" onclick="finishOnboarding()" class="rounded-xl bg-goldAccent px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-obsidian hover:bg-amber-300 transition">
+                                Complete Setup <i class="fa-solid fa-check ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function saveOnboardingStep0() {
+            const altSelect = document.getElementById('onboardAltHood');
+            const handleInput = document.getElementById('onboardHandleInput');
+            appState.primaryHood = appState.tempHood || 'Tollywood';
+            appState.alternateHood = altSelect ? altSelect.value : 'Kollywood';
+            if (handleInput && handleInput.value.trim()) {
+                const rawHandle = handleInput.value.trim();
+                appState.handle = rawHandle.startsWith('@') ? rawHandle : '@' + rawHandle;
+            }
+            saveState();
+            appState.onboardingStep = 1;
+            renderOnboardingStep();
+        }
+
+        function finishOnboarding() {
+            const firstMale = document.getElementById('onboardFirstMale')?.value || 'Prabhas';
+            const secondMale = document.getElementById('onboardSecondMale')?.value || 'Jr NTR';
+            const firstFemale = document.getElementById('onboardFirstFemale')?.value || 'Sai Pallavi';
+            const secondFemale = document.getElementById('onboardSecondFemale')?.value || 'Rashmika Mandanna';
+
+            appState.starLineup = { firstMale, secondMale, firstFemale, secondFemale };
+            ensureExtendedFavourites(appState);
+            appState.favourites.maleStars.first = firstMale;
+            appState.favourites.maleStars.second = secondMale;
+            appState.favourites.femaleStars.first = firstFemale;
+            appState.favourites.femaleStars.second = secondFemale;
+            appState.onboarded = true;
+            saveState();
+            closeModal('onboardingModal');
+            renderApp();
+            showToast(`Welcome ${appState.handle}! Lineup locked.`);
+        }
+
+        function updateFavRank(category, rankKey, value) {
+            ensureExtendedFavourites(appState);
+            appState.favourites[category][rankKey] = value;
+            if (category === 'maleStars' && rankKey === 'first') appState.starLineup.firstMale = value;
+            if (category === 'maleStars' && rankKey === 'second') appState.starLineup.secondMale = value;
+            if (category === 'femaleStars' && rankKey === 'first') appState.starLineup.firstFemale = value;
+            if (category === 'femaleStars' && rankKey === 'second') appState.starLineup.secondFemale = value;
+            saveState();
+            renderApp();
+            showToast('Favourite updated');
+        }
+
+        function addCustomFavouriteItem(category) {
+            ensureExtendedFavourites(appState);
+            const selectEl = document.getElementById(`favSelect_${category}`);
+            const customEl = document.getElementById(`favCustom_${category}`);
+            const chosen = (customEl && customEl.value.trim()) || (selectEl && selectEl.value) || '';
+            if (!chosen) return;
+            appState.favourites[category].extras.push(chosen);
+            if (customEl) customEl.value = '';
+            saveState();
+            renderApp();
+            showToast(`Added "${chosen}"`);
+        }
+
+        function removeCustomFavouriteItem(category, index) {
+            ensureExtendedFavourites(appState);
+            appState.favourites[category].extras.splice(index, 1);
+            saveState();
+            renderApp();
+            showToast('Removed extra favourite');
+        }
+
+        function votePoll(pollId, optionId) {
+            if (appState.userVotes[pollId]) {
+                showToast('You already voted in this poll.');
+                return;
+            }
+            const poll = appState.polls.find((p) => p.id === pollId);
+            if (!poll) return;
+            const opt = poll.options.find((o) => o.id === optionId);
+            if (!opt) return;
+            opt.votes += 1;
+            appState.userVotes[pollId] = optionId;
+            saveState();
+            renderApp();
+            showToast('Vote recorded!');
+        }
+
+        function createCustomPoll(e) {
+            e.preventDefault();
+            const qInput = document.getElementById('newPollQuestion');
+            const hInput = document.getElementById('newPollHood');
+            const opt1Input = document.getElementById('newPollOpt1');
+            const opt2Input = document.getElementById('newPollOpt2');
+            const opt3Input = document.getElementById('newPollOpt3');
+
+            const question = (qInput?.value || '').trim();
+            const opt1 = (opt1Input?.value || '').trim();
+            const opt2 = (opt2Input?.value || '').trim();
+            const opt3 = (opt3Input?.value || '').trim();
+
+            if (!question || !opt1 || !opt2) {
+                showToast('Enter a poll question and at least 2 options.');
+                return;
+            }
+
+            const options = [
+                { id: 'a', label: opt1, votes: 1 },
+                { id: 'b', label: opt2, votes: 1 }
+            ];
+            if (opt3) {
+                options.push({ id: 'c', label: opt3, votes: 1 });
+            }
+
+            const newPoll = {
+                id: 'p_' + Date.now(),
+                question,
+                hood: hInput?.value || appState.primaryHood || 'All Hoods',
+                options
+            };
+
+            appState.polls.unshift(newPoll);
+            if (qInput) qInput.value = '';
+            if (opt1Input) opt1Input.value = '';
+            if (opt2Input) opt2Input.value = '';
+            if (opt3Input) opt3Input.value = '';
+            saveState();
+            renderApp();
+            showToast('New community poll published!');
+        }
+
+        function setClashPick(title) {
+            appState.clashPick = title;
+            saveState();
+            renderApp();
+            showToast(`Opening Clash pick locked: ${title}`);
+        }
+
+        function toggleWatchlist(movieId) {
+            if (!Array.isArray(appState.watchlist)) {
+                appState.watchlist = [];
+            }
+            const idx = appState.watchlist.indexOf(movieId);
+            const movie = MOVIES.find((m) => m.id === movieId);
+            const label = movie ? movie.title : 'Movie';
+            if (idx >= 0) {
+                appState.watchlist.splice(idx, 1);
+                showToast(`Removed ${label} from watchlist`);
+            } else {
+                appState.watchlist.push(movieId);
+                showToast(`Added ${label} to watchlist`);
+            }
+            saveState();
+            renderApp();
+        }
+
+        function updateFilter(key, value) {
+            appState.filters[key] = value;
+            saveState();
+            renderApp();
+        }
+
+        function copyProfileJson() {
+            const payload = JSON.stringify({
+                account: appState.account,
+                personal: appState.personal,
+                primaryHood: appState.primaryHood,
+                alternateHood: appState.alternateHood,
+                handle: appState.handle,
+                starLineup: appState.starLineup,
+                favourites: appState.favourites,
+                clashPick: appState.clashPick,
+                watchlist: appState.watchlist
+            }, null, 2);
+
+            let copied = false;
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = payload;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                copied = document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (err) {
+                copied = false;
+            }
+            showToast(copied ? 'Profile JSON copied to clipboard!' : 'Prepared profile JSON in console.');
+            if (!copied) console.log(payload);
+        }
+
+        function resetDemoData() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (err) {
+                console.warn('Reset warning:', err);
+            }
+            appState = createDefaultState();
+            saveState();
+            renderApp();
+            showToast('Demo fan data reset to defaults.');
+        }
+
+        function buildHomePageHTML() {
+            const topStars = MALE_STARS.slice(0, 5);
+            const clashA = 'KALKI: HORIZON PROTOCOL';
+            const clashB = 'THALAIVAR: IRON CROWN';
+            return `
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                    <div class="space-y-6 lg:col-span-8">
+                        <section class="rounded-2xl border border-borderSubtle bg-gradient-to-br from-surface via-surfaceElevated to-obsidian p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="rounded-full bg-goldAccent/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-goldAccent">${appState.primaryHood} • ${appState.handle}</span>
+                                <span class="text-xs text-gray-400">Alt Hood: <strong class="text-white">${appState.alternateHood}</strong></span>
+                            </div>
+                            <h1 class="mt-3 font-display text-4xl sm:text-5xl text-white">FDFS WHISTLE ZONE &amp; STAR PULSE</h1>
+                            <p class="mt-2 max-w-2xl text-sm text-gray-300">Track opening-day hype, lock your Opening Clash winner, vote in live hood polls, manage your watchlist, and customize unlimited 1st, 2nd, and extra favourites across every cinema category.</p>
+                            <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                                <div class="rounded-xl border border-borderSubtle bg-obsidian/70 p-3">
+                                    <div class="text-[11px] uppercase text-gray-400">1st Star</div>
+                                    <div class="mt-0.5 font-bold text-sm text-goldAccent">${appState.starLineup.firstMale}</div>
+                                </div>
+                                <div class="rounded-xl border border-borderSubtle bg-obsidian/70 p-3">
+                                    <div class="text-[11px] uppercase text-gray-400">2nd Star</div>
+                                    <div class="mt-0.5 font-bold text-sm text-white">${appState.starLineup.secondMale}</div>
+                                </div>
+                                <div class="rounded-xl border border-borderSubtle bg-obsidian/70 p-3">
+                                    <div class="text-[11px] uppercase text-gray-400">1st Female</div>
+                                    <div class="mt-0.5 font-bold text-sm text-crimsonPulse">${appState.starLineup.firstFemale}</div>
+                                </div>
+                                <div class="rounded-xl border border-borderSubtle bg-obsidian/70 p-3">
+                                    <div class="text-[11px] uppercase text-gray-400">2nd Female</div>
+                                    <div class="mt-0.5 font-bold text-sm text-violetAccent">${appState.starLineup.secondFemale}</div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Opening Clash Predictor Card -->
+                        <section class="rounded-2xl border border-borderSubtle bg-surface p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-crimsonPulse">Box Office Showdown</span>
+                                    <h2 class="font-display text-3xl text-white">OPENING CLASH PREDICTOR</h2>
+                                </div>
+                                <span class="rounded-lg border border-goldAccent/30 bg-goldAccent/10 px-3 py-1 text-xs font-bold text-goldAccent">
+                                    Pick: ${appState.clashPick}
+                                </span>
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <button type="button" onclick="setClashPick('${clashA}')" class="rounded-xl border p-4 text-left transition ${appState.clashPick === clashA ? 'border-goldAccent bg-goldAccent/15' : 'border-borderSubtle bg-obsidian hover:border-gray-600'}">
+                                    <div class="text-[10px] font-bold uppercase tracking-wider text-goldAccent">Tollywood • IMAX 3D</div>
+                                    <div class="mt-1 font-display text-2xl text-white">${clashA}</div>
+                                    <div class="mt-1 text-xs text-gray-400">High morning occupancy &amp; pan-India whistle momentum</div>
+                                </button>
+                                <button type="button" onclick="setClashPick('${clashB}')" class="rounded-xl border p-4 text-left transition ${appState.clashPick === clashB ? 'border-goldAccent bg-goldAccent/15' : 'border-borderSubtle bg-obsidian hover:border-gray-600'}">
+                                    <div class="text-[10px] font-bold uppercase tracking-wider text-crimsonPulse">Kollywood • PCX / EpiQ</div>
+                                    <div class="mt-1 font-display text-2xl text-white">${clashB}</div>
+                                    <div class="mt-1 text-xs text-gray-400">Massive mass screen count &amp; festival surge</div>
+                                </button>
+                            </div>
+                        </section>
+
+                        <section class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                            ${appState.polls.map((poll) => {
+                                const total = poll.options.reduce((sum, o) => sum + o.votes, 0) || 1;
+                                const votedId = appState.userVotes[poll.id];
+                                return `
+                                    <div class="rounded-2xl border border-borderSubtle bg-surface p-5">
+                                        <div class="text-[11px] font-bold uppercase tracking-wider text-goldAccent">${poll.hood}</div>
+                                        <h3 class="mt-1 font-bold text-base text-white">${poll.question}</h3>
+                                        <div class="mt-4 space-y-2.5">
+                                            ${poll.options.map((opt) => {
+                                                const pct = Math.round((opt.votes / total) * 100);
+                                                const isPicked = votedId === opt.id;
+                                                return `
+                                                    <button type="button" onclick="votePoll('${poll.id}', '${opt.id}')" class="w-full rounded-xl border p-2.5 text-left transition ${isPicked ? 'border-goldAccent bg-goldAccent/15' : 'border-borderSubtle bg-obsidian hover:border-gray-600'}">
+                                                        <div class="flex items-center justify-between text-xs font-semibold">
+                                                            <span class="text-white">${opt.label}</span>
+                                                            <span class="text-goldAccent">${pct}% (${opt.votes})</span>
+                                                        </div>
+                                                        <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-surfaceElevated">
+                                                            <div class="h-full rounded-full bg-goldAccent" style="width:${pct}%"></div>
+                                                        </div>
+                                                    </button>
+                                                `;
+                                            }).join('')}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </section>
+                    </div>
+
+                    <aside class="space-y-4 lg:col-span-4">
+                        <div class="rounded-2xl border border-borderSubtle bg-surface p-5">
+                            <div class="flex items-center justify-between">
+                                <h2 class="font-display text-2xl text-white">TOP STAR HYPE</h2>
+                                <button type="button" onclick="navigateTo('cast')" class="text-xs font-bold text-goldAccent hover:underline">All Stars</button>
+                            </div>
+                            <div class="mt-3 space-y-2.5">
+                                ${topStars.map((st, i) => `
+                                    <div class="flex items-center justify-between rounded-xl border border-borderSubtle bg-obsidian px-3.5 py-2.5">
+                                        <div class="flex items-center gap-3">
+                                            <span class="font-display text-xl text-goldAccent">#${i + 1}</span>
+                                            <div>
+                                                <div class="text-sm font-bold text-white">${st.name}</div>
+                                                <div class="text-[11px] text-gray-400">${st.hood} • ${st.role}</div>
+                                            </div>
+                                        </div>
+                                        <span class="rounded-lg bg-emerald-500/15 px-2 py-1 text-xs font-bold text-emerald-400">${st.hype}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl border border-borderSubtle bg-surface p-5">
+                            <h2 class="font-display text-2xl text-white">LATEST BUZZ</h2>
+                            <div class="mt-3 space-y-3">
+                                ${NEWS_ITEMS.slice(0, 3).map((item) => `
+                                    <div class="rounded-xl border border-borderSubtle bg-obsidian p-3">
+                                        <div class="text-[10px] font-bold uppercase tracking-wider text-crimsonPulse">${item.tag} • ${item.hood}</div>
+                                        <div class="mt-1 text-sm font-bold text-white">${item.title}</div>
+                                        <p class="mt-1 text-xs text-gray-400">${item.summary}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            `;
+        }
+
+        function buildPollsPageHTML() {
+            const totalVotes = appState.polls.reduce(
+                (acc, p) => acc + p.options.reduce((s, o) => s + o.votes, 0),
+                0
+            );
+            return `
+                <div class="space-y-6">
+                    <div class="flex flex-wrap items-end justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-goldAccent">Community Arena</span>
+                            <h1 class="font-display text-4xl text-white">LIVE HOOD POLLS</h1>
+                        </div>
+                        <div class="flex gap-3 text-xs">
+                            <div class="rounded-xl border border-borderSubtle bg-surface px-4 py-2">
+                                <span class="text-gray-400">Active Polls:</span> <strong class="text-goldAccent">${appState.polls.length}</strong>
+                            </div>
+                            <div class="rounded-xl border border-borderSubtle bg-surface px-4 py-2">
+                                <span class="text-gray-400">Total Votes:</span> <strong class="text-white">${totalVotes}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:col-span-8">
+                            ${appState.polls.map((poll) => {
+                                const total = poll.options.reduce((sum, o) => sum + o.votes, 0) || 1;
+                                const votedId = appState.userVotes[poll.id];
+                                return `
+                                    <div class="rounded-2xl border border-borderSubtle bg-surface p-6">
+                                        <div class="text-xs font-bold uppercase tracking-wider text-goldAccent">${poll.hood}</div>
+                                        <h2 class="mt-1 text-lg font-bold text-white">${poll.question}</h2>
+                                        <div class="mt-4 space-y-3">
+                                            ${poll.options.map((opt) => {
+                                                const pct = Math.round((opt.votes / total) * 100);
+                                                const picked = votedId === opt.id;
+                                                return `
+                                                    <button type="button" onclick="votePoll('${poll.id}', '${opt.id}')" class="w-full rounded-xl border p-3 text-left transition ${picked ? 'border-goldAccent bg-goldAccent/15' : 'border-borderSubtle bg-obsidian hover:border-gray-600'}">
+                                                        <div class="flex justify-between text-sm font-semibold">
+                                                            <span>${opt.label}</span>
+                                                            <span class="text-goldAccent">${pct}% (${opt.votes})</span>
+                                                        </div>
+                                                        <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-surfaceElevated">
+                                                            <div class="h-full rounded-full bg-goldAccent" style="width:${pct}%"></div>
+                                                        </div>
+                                                    </button>
+                                                `;
+                                            }).join('')}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <div class="lg:col-span-4">
+                            <form onsubmit="createCustomPoll(event)" class="rounded-2xl border border-borderSubtle bg-surface p-5 space-y-3.5">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-goldAccent">Fan Lab</span>
+                                    <h2 class="font-display text-2xl text-white">CREATE CUSTOM POLL</h2>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-gray-400">Question</label>
+                                    <input id="newPollQuestion" type="text" required placeholder="Best interval block this season?" class="mt-1 w-full rounded-xl border border-borderSubtle bg-obsidian px-3 py-2 text-xs text-white focus:border-goldAccent focus:outline-none" />
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-gray-400">Hood Tag</label>
+                                    <select id="newPollHood" class="mt-1 w-full rounded-xl border border-borderSubtle bg-obsidian px-3 py-2 text-xs text-white focus:border-goldAccent focus:outline-none">
+                                        <option value="All Hoods">All Hoods</option>
+                                        ${HOODS.map((h) => `<option value="${h.id}">${h.label}</option>`).join('')}
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-gray-400">Option 1</label>
+                                    <input id="newPollOpt1" type="text" required placeholder="Mass Action Sequence" class="mt-1 w-full rounded-xl border border-borderSubtle bg-obsidian px-3 py-2 text-xs text-white focus:border-goldAccent focus:outline-none" />
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-gray-400">Option 2</label>
+                                    <input id="newPollOpt2" type="text" required placeholder="Twist Cameo" class="mt-1 w-full rounded-xl border border-borderSubtle bg-obsidian px-3 py-2 text-xs text-white focus:border-goldAccent focus:outline-none" />
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-gray-400">Option 3 (Optional)</label>
+                                    <input id="newPollOpt3" type="text" placeholder="BGM Drop" class="mt-1 w-full rounded-xl border border-borderSubtle bg-obsidian px-3 py-2 text-xs text-white focus:border-goldAccent focus:outline-none" />
+                                </div>
+                                <button type="submit" class="w-full rounded-xl bg-goldAccent py-2.5 text-xs font-extrabold uppercase tracking-wider text-obsidian hover:bg-amber-300 transition">
+                                    Publish Poll
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildMoviesPageHTML() {
+            const hoodFilter = appState.filters.hood || 'All';
+            const q = (appState.filters.search || '').toLowerCase();
+            const filtered = MOVIES.filter((m) => {
+                const matchHood = hoodFilter === 'All' || m.hood === hoodFilter;
+                const matchSearch = !q || m.title.toLowerCase().includes(q) || m.format.toLowerCase().includes(q);
+                return matchHood && matchSearch;
+            });
+
+            return `
+                <div class="space-y-6">
+                    <div class="flex flex-wrap items-end justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-goldAccent">Theatrical Slate</span>
+                            <h1 class="font-display text-4xl text-white">UPCOMING RELEASES &amp; WATCHLIST</h1>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input type="text" value="${appState.filters.search}" oninput="updateFilter('search', this.value)" placeholder="Search movie or format..." class="rounded-xl border border-borderSubtle bg-surface px-3 py-2 text-xs text-white focus:border-goldAccent focus:outline-none" />
+                            <select onchange="updateFilter('hood', this.value)" class="rounded-xl border border-borderSubtle bg-surface px-3 py-2 text-xs text-white focus:border-goldAccent focus:outline-none">
+                                <option value="All" ${hoodFilter === 'All' ? 'selected' : ''}>All Hoods</option>
+                                ${HOODS.map((h) => `<option value="${h.id}" ${hoodFilter === h.id ? 'selected' : ''}>${h.label}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                        ${filtered.map((m) => {
+                            const saved = appState.watchlist.includes(m.id);
+                            return `
+                                <div class="flex flex-col justify-between rounded-2xl border border-borderSubtle bg-surface p-5">
+                                    <div>
+                                        <div class="flex items-center justify-between text-xs font-bold">
+                                            <span class="text-goldAccent">${m.hood}</span>
+                                            <span class="text-gray-400">${m.format}</span>
+                                        </div>
+                                        <h2 class="mt-2 font-display text-2xl text-white">${m.title}</h2>
+                                        <p class="mt-1 text-xs text-gray-400">Target Window: ${m.window} • Hype Score: <strong class="text-white">${m.hype}/100</strong></p>
+                                    </div>
+                                    <button type="button" onclick="toggleWatchlist('${m.id}')" class="mt-4 w-full rounded-xl py-2.5 text-xs font-extrabold uppercase tracking-wider transition ${saved ? 'bg-goldAccent text-obsidian' : 'border border-borderSubtle bg-obsidian text-white hover:border-goldAccent'}">
+                                        ${saved ? '<i class="fa-solid fa-check mr-1"></i> In Watchlist' : '<i class="fa-solid fa-plus mr-1"></i> Add to Watchlist'}
+                                    </button>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildCastPageHTML() {
+            const hoodFilter = appState.filters.hood || 'All';
+            const q = (appState.filters.search || '').toLowerCase();
+            const matchStar = (s) => {
+                const okHood = hoodFilter === 'All' || s.hood === hoodFilter;
+                const okSearch = !q || s.name.toLowerCase().includes(q) || s.role.toLowerCase().includes(q);
+                return okHood && okSearch;
+            };
+            const males = MALE_STARS.filter(matchStar);
+            const females = FEMALE_STARS.filter(matchStar);
+
+            return `
+                <div class="space-y-8">
+                    <div class="flex flex-wrap items-end justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-goldAccent">Star Power Index</span>
+                            <h1 class="font-display text-4xl text-white">MALE &amp; FEMALE STAR ROSTER</h1>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input type="text" value="${appState.filters.search}" oninput="updateFilter('search', this.value)" placeholder="Search star or title..." class="rounded-xl border border-borderSubtle bg-surface px-3 py-2 text-xs text-white focus:border-goldAccent focus:outline-none" />
+                            <select onchange="updateFilter('hood', this.value)" class="rounded-xl border border-borderSubtle bg-surface px-3 py-2 text-xs text-white focus:border-goldAccent focus:outline-none">
+                                <option value="All" ${hoodFilter === 'All' ? 'selected' : ''}>All Hoods</option>
+                                ${HOODS.map((h) => `<option value="${h.id}" ${hoodFilter === h.id ? 'selected' : ''}>${h.label}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        ${males.map((s) => `
+                            <div class="rounded-2xl border border-borderSubtle bg-surface p-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-goldAccent">${s.hood}</span>
+                                    <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-xs font-bold text-emerald-400">${s.hype}</span>
+                                </div>
+                                <div class="mt-1 text-lg font-bold text-white">${s.name}</div>
+                                <div class="text-xs text-gray-400">${s.role} • Index ${s.rating}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <h2 class="font-display text-3xl text-white">FEMALE LEADS</h2>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        ${females.map((s) => `
+                            <div class="rounded-2xl border border-borderSubtle bg-surface p-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-crimsonPulse">${s.hood}</span>
+                                    <span class="text-xs font-bold text-gray-300">Index ${s.rating}</span>
+                                </div>
+                                <div class="mt-1 text-lg font-bold text-white">${s.name}</div>
+                                <div class="text-xs text-gray-400">${s.role}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildNewsPageHTML() {
+            const hoodFilter = appState.filters.hood || 'All';
+            const items = NEWS_ITEMS.filter((n) => hoodFilter === 'All' || n.hood === hoodFilter);
+            return `
+                <div class="space-y-6">
+                    <div class="flex flex-wrap items-end justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-goldAccent">Dispatches</span>
+                            <h1 class="font-display text-4xl text-white">HOOD BUZZ &amp; NEWSROOM</h1>
+                        </div>
+                        <select onchange="updateFilter('hood', this.value)" class="rounded-xl border border-borderSubtle bg-surface px-3 py-2 text-xs text-white focus:border-goldAccent focus:outline-none">
+                            <option value="All" ${hoodFilter === 'All' ? 'selected' : ''}>All Hoods</option>
+                            ${HOODS.map((h) => `<option value="${h.id}" ${hoodFilter === h.id ? 'selected' : ''}>${h.label}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        ${items.map((n) => `
+                            <article class="rounded-2xl border border-borderSubtle bg-surface p-5">
+                                <div class="text-xs font-bold uppercase tracking-wider text-crimsonPulse">${n.tag} • ${n.hood}</div>
+                                <h2 class="mt-1.5 text-lg font-bold text-white">${n.title}</h2>
+                                <p class="mt-2 text-sm text-gray-400">${n.summary}</p>
+                            </article>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildProfilePageHTML() {
+            ensureExtendedFavourites(appState);
+            const categories = [
+                { key: 'maleStars', title: 'Favourite Stars', choices: MALE_STARS.map((s) => s.name) },
+                { key: 'femaleStars', title: 'Favourite Female Stars', choices: FEMALE_STARS.map((s) => s.name) },
+                { key: 'directors', title: 'Favourite Directors', choices: FAVOURITE_OPTIONS_POOL.directors },
+                { key: 'composers', title: 'Music Composers', choices: FAVOURITE_OPTIONS_POOL.composers },
+                { key: 'movies', title: 'All-Time Movies', choices: FAVOURITE_OPTIONS_POOL.movies },
+                { key: 'theatres', title: 'Theatre Formats', choices: FAVOURITE_OPTIONS_POOL.theatres },
+                { key: 'villains', title: 'Villains / Antagonists', choices: FAVOURITE_OPTIONS_POOL.villains },
+                { key: 'cinematographers', title: 'Cinematographers / VFX', choices: FAVOURITE_OPTIONS_POOL.cinematographers },
+                { key: 'comedians', title: 'Comedians', choices: FAVOURITE_OPTIONS_POOL.comedians },
+                { key: 'characterArtists', title: 'Character Artists', choices: FAVOURITE_OPTIONS_POOL.characterArtists }
+            ];
+
+            const savedMovies = MOVIES.filter((m) => appState.watchlist.includes(m.id));
+
+            return `
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                    <div class="space-y-5 lg:col-span-8">
+                        <div class="rounded-2xl border border-borderSubtle bg-surface p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-widest text-goldAccent">${appState.primaryHood} • ${appState.handle}</span>
+                                    <h1 class="font-display text-4xl text-white">${appState.personal.fullName}</h1>
+                                    <p class="text-xs text-gray-400">${appState.personal.city} • Age ${appState.personal.ageGroup} • ${appState.personal.bio}</p>
+                                    ${appState.account.email ? `<p class="mt-1 text-[11px] text-emerald-400">Account: ${appState.account.email}</p>` : ''}
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="openOnboardingModal(0)" class="rounded-xl border border-goldAccent/50 bg-goldAccent/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-goldAccent hover:bg-goldAccent hover:text-obsidian transition">
+                                        Edit Hood &amp; Stars
+                                    </button>
+                                    <button type="button" onclick="copyProfileJson()" class="rounded-xl border border-borderSubtle bg-obsidian px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-gray-200 hover:border-goldAccent transition">
+                                        Copy JSON
+                                    </button>
+                                    <button type="button" onclick="resetDemoData()" class="rounded-xl border border-crimsonPulse/40 bg-crimsonPulse/10 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-crimsonPulse hover:bg-crimsonPulse hover:text-white transition">
+                                        Reset
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                            ${categories.map((cat) => {
+                                const entry = appState.favourites[cat.key];
+                                const optionTags = cat.choices.map((opt) => `<option value="${opt}">${opt}</option>`).join('');
+                                return `
+                                    <div class="rounded-2xl border border-borderSubtle bg-surface p-4 space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <h2 class="font-bold text-sm uppercase tracking-wider text-white">${cat.title}</h2>
+                                            <span class="text-[11px] text-goldAccent font-semibold">1st • 2nd • +${entry.extras.length}</span>
+                                        </div>
+
+                                        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                                            <div>
+                                                <label class="block text-[10px] font-bold uppercase text-gray-400">1st Favourite</label>
+                                                <select onchange="updateFavRank('${cat.key}', 'first', this.value)" class="mt-1 w-full rounded-lg border border-borderSubtle bg-obsidian px-2.5 py-2 text-xs text-white focus:border-goldAccent focus:outline-none">
+                                                    ${cat.choices.map((c) => `<option value="${c}" ${entry.first === c ? 'selected' : ''}>${c}</option>`).join('')}
+                                                    ${!cat.choices.includes(entry.first) ? `<option value="${entry.first}" selected>${entry.first}</option>` : ''}
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold uppercase text-gray-400">2nd Favourite</label>
+                                                <select onchange="updateFavRank('${cat.key}', 'second', this.value)" class="mt-1 w-full rounded-lg border border-borderSubtle bg-obsidian px-2.5 py-2 text-xs text-white focus:border-goldAccent focus:outline-none">
+                                                    ${cat.choices.map((c) => `<option value="${c}" ${entry.second === c ? 'selected' : ''}>${c}</option>`).join('')}
+                                                    ${!cat.choices.includes(entry.second) ? `<option value="${entry.second}" selected>${entry.second}</option>` : ''}
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center gap-2">
+                                            <select id="favSelect_${cat.key}" class="w-1/2 rounded-lg border border-borderSubtle bg-obsidian px-2 py-1.5 text-xs text-white focus:border-goldAccent focus:outline-none">
+                                                ${optionTags}
+                                            </select>
+                                            <input id="favCustom_${cat.key}" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomFavouriteItem('${cat.key}');}" type="text" placeholder="Or type &amp; Enter..." class="w-1/2 rounded-lg border border-borderSubtle bg-obsidian px-2.5 py-1.5 text-xs text-white focus:border-goldAccent focus:outline-none" />
+                                            <button type="button" onclick="addCustomFavouriteItem('${cat.key}')" class="shrink-0 rounded-lg bg-goldAccent px-3 py-1.5 text-xs font-extrabold text-obsidian hover:bg-amber-300">
+                                                + Add
+                                            </button>
+                                        </div>
+
+                                        <div class="flex flex-wrap gap-1.5">
+                                            ${entry.extras.map((item, idx) => `
+                                                <span class="inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-surfaceElevated px-2.5 py-1 text-xs text-gray-200">
+                                                    ${item}
+                                                    <button type="button" onclick="removeCustomFavouriteItem('${cat.key}', ${idx})" class="text-gray-400 hover:text-crimsonPulse">
+                                                        <i class="fa-solid fa-xmark"></i>
+                                                    </button>
+                                                </span>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <aside class="space-y-4 lg:col-span-4">
+                        <div class="rounded-2xl border border-borderSubtle bg-surface p-5">
+                            <h2 class="font-display text-2xl text-white">WATCHLIST (${savedMovies.length})</h2>
+                            <div class="mt-3 space-y-2 text-xs">
+                                ${savedMovies.length ? savedMovies.map((m) => `
+                                    <div class="flex items-center justify-between rounded-xl border border-borderSubtle bg-obsidian px-3 py-2">
+                                        <div>
+                                            <div class="font-bold text-white">${m.title}</div>
+                                            <div class="text-[11px] text-gray-400">${m.hood} • ${m.format}</div>
+                                        </div>
+                                        <button type="button" onclick="toggleWatchlist('${m.id}')" class="text-gray-400 hover:text-crimsonPulse">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </div>
+                                `).join('') : `<div class="rounded-xl border border-borderSubtle bg-obsidian p-3 text-gray-400">No movies in watchlist yet. Visit Releases to add.</div>`}
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl border border-borderSubtle bg-surface p-5">
+                            <h2 class="font-display text-2xl text-white">FULL FAVOURITES ROSTER</h2>
+                            <div class="mt-3 space-y-2.5 text-xs">
+                                ${categories.map((cat) => {
+                                    const entry = appState.favourites[cat.key];
+                                    const allList = [entry.first, entry.second, ...entry.extras].filter(Boolean);
+                                    return `
+                                        <div class="rounded-xl border border-borderSubtle bg-obsidian p-3">
+                                            <div class="font-bold uppercase tracking-wider text-goldAccent">${cat.title}</div>
+                                            <div class="mt-1 text-gray-200">${allList.join(' • ')}</div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            `;
+        }
+
+        function navigateTo(page) {
+            appState.activePage = page;
+            saveState();
+            renderApp();
+        }
+
+        function syncStepProgressBar() {
+            const done1 = Boolean(appState.account && appState.account.email);
+            const done2 = Boolean(appState.personal && appState.personal.fullName && appState.personal.fullName !== 'Crazy Fan');
+            const done3 = Boolean(appState.handle && appState.primaryHood);
+            const done4 = Boolean(appState.onboarded);
+
+            const setDot = (id, completed) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.className = completed
+                    ? 'inline-flex h-4 w-4 items-center justify-center rounded-full bg-goldAccent text-[10px] font-extrabold text-obsidian'
+                    : 'inline-flex h-4 w-4 items-center justify-center rounded-full bg-surfaceElevated text-[10px] font-bold text-gray-400';
+            };
+
+            setDot('stepDot1', done1);
+            setDot('stepDot2', done2);
+            setDot('stepDot3', done3);
+            setDot('stepDot4', done4);
+
+            const pill = document.getElementById('memberStatusPill');
+            if (pill) {
+                pill.innerHTML = done1
+                    ? `<i class="fa-solid fa-circle text-[7px] text-emerald-400"></i> ${appState.account.email}`
+                    : `<i class="fa-solid fa-circle text-[7px] text-amber-400"></i> Guest Fan`;
+            }
+
+            const clashHint = document.getElementById('clashStatusHint');
+            if (clashHint) {
+                clashHint.innerHTML = `Opening Clash Pick: <strong class="text-goldAccent">${appState.clashPick}</strong>`;
+            }
+        }
+
+        function renderApp() {
+            const root = document.getElementById('appRoot');
+            const badge = document.getElementById('activeHoodBadge');
+            if (badge) badge.textContent = `${appState.primaryHood} Hood • ${appState.handle}`;
+            syncStepProgressBar();
+
+            document.querySelectorAll('.nav-btn').forEach((btn) => {
+                const isActive = btn.dataset.nav === appState.activePage;
+                btn.className = `nav-btn rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wider transition ${
+                    isActive
+                        ? 'bg-goldAccent text-obsidian'
+                        : 'text-gray-300 hover:bg-surfaceElevated hover:text-white'
+                }`;
+            });
+
+            if (!root) return;
+            switch (appState.activePage) {
+                case 'polls':
+                    root.innerHTML = buildPollsPageHTML();
+                    break;
+                case 'movies':
+                    root.innerHTML = buildMoviesPageHTML();
+                    break;
+                case 'cast':
+                    root.innerHTML = buildCastPageHTML();
+                    break;
+                case 'news':
+                    root.innerHTML = buildNewsPageHTML();
+                    break;
+                case 'profile':
+                    root.innerHTML = buildProfilePageHTML();
+                    break;
+                default:
+                    root.innerHTML = buildHomePageHTML();
+                    break;
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['signupModal', 'personalDetailsModal', 'onboardingModal'].forEach(closeModal);
+            }
+        });
+
+        ['signupModal', 'personalDetailsModal', 'onboardingModal'].forEach((modalId) => {
+            const el = document.getElementById(modalId);
+            if (el) {
+                el.addEventListener('click', (e) => {
+                    if (e.target === el) closeModal(modalId);
+                });
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderApp();
+            if (!appState.onboarded) {
+                openOnboardingModal(0);
+            }
+        });
+    </script>
+</body>
+</html>

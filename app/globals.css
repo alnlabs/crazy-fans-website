@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --color-ink: #110e0c;
   --color-panel: #1c1814;
@@ -11,6 +11,13 @@
   --color-crimson: #c43228;
   --color-gold: #e2b15a;
   --color-teal: #2f9d8a;
+  --color-obsidian: #09090d;
+  --color-surface: #13131a;
+  --color-surfaceElevated: #1a1a24;
+  --color-borderSubtle: #262634;
+  --color-goldAccent: #fbbf24;
+  --color-crimsonPulse: #f43f5e;
+  --color-violetAccent: #a855f7;
 }
 
 * {
@@ -23,19 +30,38 @@ html {
 
 body {
   min-height: 100dvh;
-  background-color: var(--color-ink);
-  background-image:
-    radial-gradient(ellipse 70% 42% at 0% 0%, rgba(196, 50, 40, 0.22), transparent 58%),
-    radial-gradient(ellipse 55% 36% at 100% 0%, rgba(226, 177, 90, 0.1), transparent 52%);
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  color: var(--color-paper);
-  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-color: #09090d;
+  color: #f9fafb;
+  font-family: var(--font-sans), Inter, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-bebas), "Bebas Neue", sans-serif;
+  letter-spacing: 0.04em;
 }
 
 ::selection {
-  background: #e2b15a;
-  color: #110e0c;
+  background: #fbbf24;
+  color: #09090d;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262634;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #fbbf24;
 }
 
 :focus-visible {
